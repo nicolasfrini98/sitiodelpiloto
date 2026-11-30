@@ -17,6 +17,7 @@ const CARTELES = [
   { href: "/meteorologia", cartel: "Meteorología", texto: "Mapa con SIGMET, alertas del SMN y radar, satélite GOES-19 y pronóstico de térmicas por aeródromo." },
   { href: "/licencias", cartel: "Licencias", texto: "Qué pide la ANAC para cada licencia y habilitación, con la sección de la RAAC al lado de cada requisito." },
   { href: "/estudio", cartel: "Estudio", texto: "Preguntas para los teóricos de planeador, privado, comercial e instructor. Práctica o simulacro con reloj." },
+  { href: "/plan-de-vuelo", cartel: "Plan de vuelo", texto: "Rumbos, tiempos y combustible de cada tramo con el viento, y el borrador del plan de vuelo OACI." },
   { href: "/regulaciones", cartel: "Regulaciones", texto: "Qué cambió en la normativa, a quién le toca y qué plazos vencen. Se revisa una vez por mes." },
   { href: "/novedades", cartel: "Novedades", texto: "Vuelo a vela, aviación general y avisos de ANAC y EANA, juntos en un solo listado." },
 ];

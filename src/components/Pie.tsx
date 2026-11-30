@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 
 export function Pie() {
   return (
-    <footer className="mt-24 border-t border-trazo bg-black/40">
+    <footer className="print:hidden mt-24 border-t border-trazo bg-black/40">
       <div className="franjas-pista" />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 text-sm text-slate-400 md:grid-cols-[1fr_2fr]">
         <div className="space-y-4">
