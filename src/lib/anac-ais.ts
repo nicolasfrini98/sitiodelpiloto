@@ -71,6 +71,62 @@ async function indiceMadhelSinCache(): Promise<Resultado<Record<string, string>>
   }
 }
 
+export type AerodromoMadhel = {
+  /** Designador local ANAC (SJA, ACH...). */
+  local: string;
+  /** Indicador OACI, si tiene. La mayoría de los aeródromos no controlados no tiene. */
+  icao: string | null;
+  nombre: string;
+  lat: number;
+  lon: number;
+  controlado: boolean;
+  publico: boolean;
+  /** "Uso agroaéreo" según el MADHEL. */
+  agroaereo: boolean;
+};
+
+type ItemMadhelGeo = ItemMadhel & { the_geom: { geometry: { coordinates: [number, number] } } };
+
+/**
+ * Lista completa de aeródromos del MADHEL (públicos y privados, controlados y no controlados),
+ * sin los que figuran como cerrados (CLSD). Se usa para armar planes de vuelo desde cualquier aeródromo.
+ */
+export async function obtenerAerodromosMadhel(): Promise<Resultado<AerodromoMadhel[]>> {
+  "use cache";
+  return vida(await aerodromosMadhelSinCache(), "days");
+}
+
+async function aerodromosMadhelSinCache(): Promise<Resultado<AerodromoMadhel[]>> {
+  try {
+    const res = await fetch(MADHEL, { headers: HEADERS, signal: AbortSignal.timeout(TIEMPO_MAX) });
+    if (!res.ok) return { ok: false, error: `El MADHEL de la ANAC respondió ${res.status}` };
+    const json = (await res.json()) as { results: ItemMadhelGeo[] };
+    const lista: AerodromoMadhel[] = [];
+    for (const a of json.results) {
+      // "SAN JUAN / AEROCLUB - (SJA) - DRNO - PÚBLICO NO CONTROLADO"
+      const texto = a.human_readable_identifier;
+      if (/CLSD|CERRADO/.test(texto)) continue;
+      const [lon, lat] = a.the_geom?.geometry?.coordinates ?? [];
+      if (typeof lat !== "number" || typeof lon !== "number") continue;
+      const ids = texto.match(/\(([A-Z0-9]{3,4})(?: \/ ([A-Z]{4}))?\)/);
+      const nombre = texto.split(/\s+[-–]\s+\(/)[0].trim();
+      lista.push({
+        local: a.local_identifier,
+        icao: ids?.[2] ?? null,
+        nombre,
+        lat,
+        lon,
+        controlado: /(?<!NO )CONTROLADO/.test(texto),
+        publico: /PÚBLICO/.test(texto),
+        agroaereo: /AGROA[ÉE]REO/.test(texto),
+      });
+    }
+    return { ok: true, datos: lista };
+  } catch (e) {
+    return { ok: false, error: mensajeError(e) };
+  }
+}
+
 /** Designador local ANAC de un aeródromo, o null si el MADHEL no lo tiene. */
 export async function designadorLocal(icao: string): Promise<Resultado<string | null>> {
   const r = await indiceMadhel();

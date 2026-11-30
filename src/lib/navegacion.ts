@@ -11,8 +11,12 @@ const grados = (r: number) => (r * 180) / Math.PI;
 export const normalizar = (g: number) => ((g % 360) + 360) % 360;
 
 export type Punto = {
-  /** ICAO si es un aeródromo de la lista; null si es un punto cargado a mano. */
+  /** Indicador OACI, si el aeródromo tiene. */
   icao: string | null;
+  /** Designador local ANAC (MADHEL), si es un aeródromo. Null en un punto cargado a mano. */
+  local?: string | null;
+  /** Aeródromo controlado (true), no controlado (false) o punto por coordenadas (undefined). */
+  controlado?: boolean;
   nombre: string;
   lat: number;
   lon: number;
@@ -93,6 +97,19 @@ export function coordenadaLegible(p: Pick<Punto, "lat" | "lon">): string {
   return `${c.slice(0, 2)}°${c.slice(2, 4)}' ${c[4]} ${c.slice(5, 8)}°${c.slice(8, 10)}' ${c[10]}`;
 }
 
+/** Coordenada en grados, minutos y segundos, como en el formulario de EANA: 31°36'11"S 68°32'50"W. */
+export function coordenadaGms(p: Pick<Punto, "lat" | "lon">): string {
+  const parte = (v: number, hemisferios: [string, string]) => {
+    let seg = Math.round(Math.abs(v) * 3600);
+    const g = Math.floor(seg / 3600);
+    seg -= g * 3600;
+    const m = Math.floor(seg / 60);
+    seg -= m * 60;
+    return `${g}°${String(m).padStart(2, "0")}'${String(seg).padStart(2, "0")}"${v < 0 ? hemisferios[1] : hemisferios[0]}`;
+  };
+  return `${parte(p.lat, ["N", "S"])} ${parte(p.lon, ["E", "W"])}`;
+}
+
 /**
  * Lee una coordenada escrita a mano. Acepta decimal ("-34.5", "34.5S"), grados y minutos
  * ("34 30 S", "34°30'S") o el formato OACI de 4/5 cifras ("3430S", "05830W").
@@ -148,6 +165,14 @@ export type Aeronave = {
   combustibleL: number;
 };
 
+/** Equipo de supervivencia y de emergencia (casilla 19). true = se lleva. */
+export type Emergencia = {
+  radio: { uhf: boolean; vhf: boolean; elt: boolean };
+  supervivencia: { polar: boolean; desierto: boolean; maritimo: boolean; selva: boolean };
+  chalecos: { luz: boolean; fluorescencia: boolean; uhf: boolean; vhf: boolean };
+  botes: { cantidad: number; capacidad: number; cubierta: boolean; color: string };
+};
+
 export type Plan = {
   aeronave: Aeronave;
   puntos: Punto[];
@@ -155,8 +180,20 @@ export type Plan = {
   tramos: Tramo[];
   /** Declinación magnética de la zona, en grados (Este +, Oeste −). */
   declinacion: number;
+  /** Casilla 8: V, I, Y, Z. */
+  reglas: string;
+  /** Casilla 8, tipo de vuelo: G (aviación general), N, S, M, X. */
+  tipoVuelo: string;
+  /** Casilla 9, número de aeronaves (solo para formaciones; 1 = se deja vacío). */
+  numero: number;
+  /** Cómo se expresa el nivel de crucero en la casilla 15. */
+  nivelTipo: "A" | "F" | "VFR";
+  /** Ruta de la casilla 15 escrita a mano (ej. "SJA020020"). Vacía = se arma con los puntos. */
+  rutaManual: string;
   /** Hora estimada de fuera de calzos, "HHMM" UTC. */
   eobt: string;
+  /** EET total escrita a mano, "HHMM" (vuelos locales o con ruta a mano). Vacía = la calculada. */
+  eetManual: string;
   /** Fecha del vuelo, "YYYY-MM-DD" (UTC). */
   fecha: string;
   /** Vuelo nocturno: cambia la reserva final mínima. */
@@ -165,8 +202,19 @@ export type Plan = {
   /** Combustible extra que el piloto decide llevar (contingencia, alternativa), en litros. */
   extraL: number;
   alternativa: string;
+  alternativa2: string;
+  /** Otros datos de la casilla 18 que se suman a DEP/, DEST/ y DOF/ (ej. "RMK/VUELO LOCAL"). */
+  otrosDatos: string;
   personas: number;
+  emergencia: Emergencia;
+  /** Casilla 19 A/: color y marcas de la aeronave. */
+  colorMarcas: string;
+  /** Casilla 19 N/: observaciones. */
   observaciones: string;
+  /** Casilla 19 C/: piloto al mando. */
+  piloto: string;
+  /** Presentado por: nombre y licencia. */
+  presentadoPor: string;
 };
 
 export type ResultadoTramo = {
@@ -225,50 +273,114 @@ export function calcularPlan(plan: Plan) {
 
 export type Calculo = ReturnType<typeof calcularPlan>;
 
-/** Nivel de crucero para la casilla 15: altitud en centenas de pies, "A045". */
-const nivelOaci = (ft: number) => `A${String(Math.round(ft / 100)).padStart(3, "0")}`;
-const velocidadOaci = (kt: number) => `N${String(Math.round(kt)).padStart(4, "0")}`;
-const codigoAerodromo = (p: Punto) => (p.icao ? p.icao : "ZZZZ");
+export const velocidadOaci = (kt: number) => `N${String(Math.round(kt)).padStart(4, "0")}`;
 
-/**
- * Arma el mensaje FPL (Doc 4444, Apéndice 2) a partir del plan. Es un borrador para pasar en
- * limpio: los puntos intermedios van como coordenadas y los cambios de altitud con "/N…A…".
- */
-export function textoPlanOaci(plan: Plan, calculo: Calculo): string | null {
-  const { puntos, aeronave } = plan;
-  if (puntos.length < 2 || calculo.ete == null || calculo.autonomia == null) return null;
-  const salida = puntos[0];
-  const destino = puntos[puntos.length - 1];
-  const velocidad = velocidadOaci(aeronave.tasKt);
+/** Nivel de crucero para la casilla 15: "A045" (altitud), "F040" (nivel de vuelo) o "VFR". */
+export function nivelOaci(plan: Pick<Plan, "nivelTipo">, ft: number): string {
+  if (plan.nivelTipo === "VFR") return "VFR";
+  return `${plan.nivelTipo}${String(Math.round(ft / 100)).padStart(3, "0")}`;
+}
 
-  const ruta: string[] = [`${velocidad}${nivelOaci(plan.tramos[0]?.altitudFt ?? 0)}`, "DCT"];
+/** Indicador para las casillas 13 y 16: el OACI o ZZZZ (y entonces va DEP/ o DEST/ en la 18). */
+export const indicadorAerodromo = (p: Punto) => p.icao ?? "ZZZZ";
+
+/** Texto de DEP/ o DEST/: designador local (o nombre) y coordenadas, como en el formulario de EANA. */
+function lugarCasilla18(p: Punto): string {
+  return `${(p.local ?? p.nombre).toUpperCase()} ${coordenadaGms(p)}`;
+}
+
+/** EET total de la casilla 16 ("HHMM"): la escrita a mano o la calculada con los tramos. */
+export function eetTotal(plan: Pick<Plan, "eetManual">, calculo: Pick<Calculo, "ete">): string | null {
+  if (/^\d{4}$/.test(plan.eetManual)) return plan.eetManual;
+  return calculo.ete != null ? formatoHhmm(calculo.ete) : null;
+}
+
+/** Ruta de la casilla 15, sin la velocidad ni el nivel inicial. */
+export function rutaOaci(plan: Plan): string {
+  if (plan.rutaManual.trim()) return plan.rutaManual.trim().toUpperCase();
+  const { puntos } = plan;
+  const velocidad = velocidadOaci(plan.aeronave.tasKt);
+  const ruta: string[] = ["DCT"];
   for (let i = 1; i < puntos.length - 1; i++) {
     let punto = coordenadaOaci(puntos[i]);
     const antes = plan.tramos[i - 1]?.altitudFt;
     const despues = plan.tramos[i]?.altitudFt;
-    if (despues != null && despues !== antes) punto += `/${velocidad}${nivelOaci(despues)}`;
+    if (despues != null && despues !== antes && plan.nivelTipo !== "VFR") {
+      punto += `/${velocidad}${nivelOaci(plan, despues)}`;
+    }
     ruta.push(punto, "DCT");
   }
+  return ruta.join(" ");
+}
 
+/** Casilla 18 completa ("0" si no hay nada). */
+export function otrosDatosOaci(plan: Plan): string {
+  const salida = plan.puntos[0];
+  const destino = plan.puntos[plan.puntos.length - 1];
   const otros: string[] = [];
+  if (salida && !salida.icao) otros.push(`DEP/${lugarCasilla18(salida)}`);
+  if (destino && plan.puntos.length > 1 && !destino.icao) otros.push(`DEST/${lugarCasilla18(destino)}`);
   if (plan.fecha) otros.push(`DOF/${plan.fecha.slice(2).replaceAll("-", "")}`);
-  if (!salida.icao) otros.push(`DEP/${coordenadaOaci(salida)} ${salida.nombre.toUpperCase()}`);
-  if (!destino.icao) otros.push(`DEST/${coordenadaOaci(destino)} ${destino.nombre.toUpperCase()}`);
-  if (plan.observaciones.trim()) otros.push(`RMK/${plan.observaciones.trim().toUpperCase()}`);
+  if (plan.otrosDatos.trim()) otros.push(plan.otrosDatos.trim().toUpperCase());
+  return otros.length ? otros.join(" ") : "0";
+}
 
-  const suplementaria = [`E/${formatoHhmm(calculo.autonomia)}`];
-  if (plan.personas > 0) suplementaria.push(`P/${String(plan.personas).padStart(3, "0")}`);
+/** Casilla 19, información suplementaria (no se transmite en el mensaje FPL). */
+export function suplementariaOaci(plan: Plan, calculo: Calculo): string {
+  const e = plan.emergencia;
+  const letras = (pares: [boolean, string][]) => pares.filter(([v]) => v).map(([, l]) => l).join("");
+  const partes: string[] = [];
+  if (calculo.autonomia != null) partes.push(`E/${formatoHhmm(calculo.autonomia)}`);
+  if (plan.personas > 0) partes.push(`P/${String(plan.personas).padStart(3, "0")}`);
+  const r = letras([[e.radio.uhf, "U"], [e.radio.vhf, "V"], [e.radio.elt, "E"]]);
+  if (r) partes.push(`R/${r}`);
+  const sv = letras([
+    [e.supervivencia.polar, "P"],
+    [e.supervivencia.desierto, "D"],
+    [e.supervivencia.maritimo, "M"],
+    [e.supervivencia.selva, "J"],
+  ]);
+  if (sv) partes.push(`S/${sv}`);
+  const j = letras([
+    [e.chalecos.luz, "L"],
+    [e.chalecos.fluorescencia, "F"],
+    [e.chalecos.uhf, "U"],
+    [e.chalecos.vhf, "V"],
+  ]);
+  if (j) partes.push(`J/${j}`);
+  if (e.botes.cantidad > 0) {
+    const color = e.botes.color.trim().toUpperCase();
+    partes.push(
+      `D/${String(e.botes.cantidad).padStart(2, "0")} ${String(e.botes.capacidad).padStart(3, "0")}${e.botes.cubierta ? " C" : ""}${color ? ` ${color}` : ""}`,
+    );
+  }
+  if (plan.colorMarcas.trim()) partes.push(`A/${plan.colorMarcas.trim().toUpperCase()}`);
+  if (plan.observaciones.trim()) partes.push(`N/${plan.observaciones.trim().toUpperCase()}`);
+  if (plan.piloto.trim()) partes.push(`C/${plan.piloto.trim().toUpperCase()}`);
+  return partes.join(" ");
+}
 
-  const destinoLinea = [`${codigoAerodromo(destino)}${formatoHhmm(calculo.ete)}`];
-  if (plan.alternativa.trim()) destinoLinea.push(plan.alternativa.trim().toUpperCase());
+/**
+ * Arma el mensaje FPL (Doc 4444, Apéndice 2) a partir del plan. Es un borrador para revisar: sin ruta
+ * escrita a mano, los puntos intermedios van como coordenadas y los cambios de nivel con "/N…A…".
+ */
+export function textoPlanOaci(plan: Plan, calculo: Calculo): string | null {
+  const { puntos, aeronave } = plan;
+  const eet = eetTotal(plan, calculo);
+  if (puntos.length < 2 || eet == null) return null;
+  const salida = puntos[0];
+  const destino = puntos[puntos.length - 1];
+  const nivel = nivelOaci(plan, plan.tramos[0]?.altitudFt ?? 0);
+  const destinoLinea = [`${indicadorAerodromo(destino)}${eet}`];
+  for (const alt of [plan.alternativa, plan.alternativa2]) if (alt.trim()) destinoLinea.push(alt.trim().toUpperCase());
+  const numero = plan.numero > 1 ? String(plan.numero) : "";
 
   return [
-    `(FPL-${aeronave.matricula.toUpperCase().replace(/[^A-Z0-9]/g, "") || "XXXXX"}-VG`,
-    `-${aeronave.tipo.toUpperCase() || "ZZZZ"}/${aeronave.estela || "L"}-${aeronave.equipo.toUpperCase() || "N/N"}`,
-    `-${codigoAerodromo(salida)}${plan.eobt || "0000"}`,
-    `-${ruta.join(" ")}`,
+    `(FPL-${aeronave.matricula.toUpperCase().replace(/[^A-Z0-9]/g, "") || "XXXXX"}-${plan.reglas}${plan.tipoVuelo}`,
+    `-${numero}${aeronave.tipo.toUpperCase() || "ZZZZ"}/${aeronave.estela || "L"}-${aeronave.equipo.toUpperCase() || "N/N"}`,
+    `-${indicadorAerodromo(salida)}${plan.eobt || "0000"}`,
+    `-${velocidadOaci(aeronave.tasKt)}${nivel} ${rutaOaci(plan)}`,
     `-${destinoLinea.join(" ")}`,
-    `-${otros.length ? otros.join(" ") : "0"}`,
-    `-${suplementaria.join(" ")})`,
+    `-${otrosDatosOaci(plan)})`,
   ].join("\n");
 }

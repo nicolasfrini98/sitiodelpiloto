@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Hace } from "@/components/Hace";
-import { PlanificadorVuelo } from "@/components/PlanificadorVuelo";
+import { PlanificadorVuelo, type OpcionAerodromo } from "@/components/PlanificadorVuelo";
 import { aerodromos, buscarAerodromo } from "@/lib/aerodromos";
+import { obtenerAerodromosMadhel } from "@/lib/anac-ais";
 import { obtenerMetars, obtenerSigmetArgentina, obtenerTaf } from "@/lib/aviationweather";
 import { horaZulu } from "@/lib/metar";
 
@@ -13,9 +14,55 @@ export const metadata: Metadata = {
     "Armá la planilla de navegación VFR: rumbos, triángulo de viento, tiempos, combustible con la reserva de la RAAC 91.151 y el borrador del plan de vuelo OACI.",
 };
 
-const OPCIONES = [...aerodromos]
-  .sort((a, b) => a.icao.localeCompare(b.icao))
-  .map((a) => ({ icao: a.icao, nombre: a.nombre, lat: a.lat, lon: a.lon }));
+/**
+ * Aeródromos para la ruta: todos los del MADHEL (controlados y no controlados) más los que publican
+ * METAR y no figuran en el MADHEL con su OACI. Si el MADHEL no responde, quedan solo los de METAR.
+ */
+async function opcionesAerodromos(): Promise<{ opciones: OpcionAerodromo[]; error?: string }> {
+  const r = await obtenerAerodromosMadhel();
+  const conMetar = new Set(aerodromos.map((a) => a.icao));
+  const opciones: OpcionAerodromo[] = [];
+  const vistos = new Set<string>();
+  if (r.ok) {
+    for (const a of r.datos) {
+      const id = a.icao ?? a.local;
+      if (vistos.has(id)) continue;
+      vistos.add(id);
+      opciones.push({
+        id,
+        icao: a.icao,
+        local: a.local,
+        nombre: a.nombre,
+        lat: a.lat,
+        lon: a.lon,
+        controlado: a.controlado,
+        conMetar: a.icao != null && conMetar.has(a.icao),
+        agroaereo: a.agroaereo,
+      });
+    }
+  }
+  for (const a of aerodromos) {
+    if (vistos.has(a.icao)) continue;
+    opciones.push({
+      id: a.icao,
+      icao: a.icao,
+      local: null,
+      nombre: a.nombre,
+      lat: a.lat,
+      lon: a.lon,
+      controlado: null,
+      conMetar: true,
+      agroaereo: false,
+    });
+  }
+  opciones.sort((a, b) => a.id.localeCompare(b.id));
+  return { opciones, error: r.ok ? undefined : r.error };
+}
+
+async function Planificador() {
+  const { opciones, error } = await opcionesAerodromos();
+  return <PlanificadorVuelo aerodromos={opciones} errorMadhel={error} />;
+}
 
 export default function Page({ searchParams }: PageProps<"/plan-de-vuelo">) {
   return (
@@ -24,8 +71,8 @@ export default function Page({ searchParams }: PageProps<"/plan-de-vuelo">) {
         <h1 className="text-4xl font-bold text-white sm:text-5xl">Plan de vuelo</h1>
         <p className="max-w-3xl text-slate-300">
           Armá la navegación de un vuelo VFR: cargá la aeronave y la ruta, el viento de cada tramo, y te calcula rumbos,
-          velocidad sobre el suelo, tiempos, combustible con la reserva reglamentaria y un borrador del plan de vuelo OACI
-          para pasar en limpio. Se guarda en tu navegador.
+          velocidad sobre el suelo, tiempos, combustible con la reserva reglamentaria y el plan de vuelo OACI completo,
+          listo para descargar en PDF. Sirve también para aeródromos no controlados. Se guarda en tu navegador.
         </p>
         <p className="max-w-3xl rounded-md border border-amber-500/30 bg-amber-950/20 p-3 text-sm text-amber-200">
           Es una ayuda para planificar, no reemplaza la planificación reglamentaria. Las distancias son ortodrómicas, la
@@ -34,11 +81,13 @@ export default function Page({ searchParams }: PageProps<"/plan-de-vuelo">) {
         </p>
       </header>
 
-      <PlanificadorVuelo aerodromos={OPCIONES} />
+      <Suspense fallback={<p className="text-sm text-slate-400">Cargando los aeródromos del MADHEL…</p>}>
+        <Planificador />
+      </Suspense>
 
       <section className="space-y-4 print:hidden">
         <h2 className="flex items-baseline gap-3 text-2xl font-bold text-white">
-          <span className="font-mono text-base text-ambar">7</span>
+          <span className="font-mono text-base text-ambar">8</span>
           Tiempo en la ruta
         </h2>
         <Suspense fallback={<p className="text-sm text-slate-400">Cargando METAR y TAF de la ruta…</p>}>
