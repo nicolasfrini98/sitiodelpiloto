@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "aerodromos": "node scripts/actualizar-aerodromos.mjs",
-    "frecuencias": "python scripts/frecuencias_aip.py"
+    "frecuencias": "python scripts/frecuencias_aip.py",
+    "contactos": "python scripts/contactos_aip.py"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

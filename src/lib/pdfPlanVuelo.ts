@@ -17,6 +17,7 @@ import {
   type Plan,
   type Punto,
 } from "./navegacion";
+import { contactoAip } from "./contactos";
 
 const ANCHO = 595.28;
 const ALTO = 841.89;
@@ -405,6 +406,22 @@ function hojaNavegacion(doc: PDFDocument, fuentes: Omit<Lienzo, "pagina">, plan:
   if (plan.alternativa) {
     texto(l, `Alternativa: ${plan.alternativa}${plan.alternativa2 ? ` · 2° alternativa: ${plan.alternativa2}` : ""}`, x0, t, { tam: 8 });
     t += 11;
+  }
+
+  // Contactos ARO-AIS (AIP AD 2.2) de los aeródromos controlados de la salida y el destino.
+  const vistos = new Set<string>();
+  for (const [rol, p] of [
+    ["salida", plan.puntos[0]],
+    ["destino", plan.puntos.length > 1 ? plan.puntos[plan.puntos.length - 1] : undefined],
+  ] as const) {
+    const c = contactoAip(p?.icao);
+    if (!c || vistos.has(c.icao)) continue;
+    vistos.add(c.icao);
+    const lineas = renglones(l.normal, `ARO-AIS ${rol} ${c.icao}: ${c.texto} (AIP ${c.icao} AD 2.2)`, 8, W);
+    for (const r of lineas) {
+      texto(l, r, x0, t, { tam: 8 });
+      t += 10;
+    }
   }
   t += 8;
 

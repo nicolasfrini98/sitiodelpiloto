@@ -9,6 +9,7 @@ import planeadorTierra from "../../public/fotos/planeador-en-tierra.jpg";
 import remolque from "../../public/fotos/remolque-junin.jpg";
 import tandil from "../../public/fotos/tandil-desde-planeador.jpg";
 import aeroparque from "../../public/fotos/aeroparque-plataforma.jpg";
+import cartaSeccional from "../../public/fotos/carta-seccional-anchorage.jpg";
 
 export type Foto = {
   src: StaticImageData;
@@ -85,6 +86,14 @@ export const FOTOS = {
     autor: "BugWarp",
     licencia: "CC BY-SA 4.0",
     urlOriginal: `${COMMONS}LV-GQR_after_landing_at_Bariloche_01.jpg`,
+  },
+  cartaSeccional: {
+    src: cartaSeccional,
+    alt: "Carta aeronáutica seccional VFR con aeródromos, espacios aéreos controlados, radioayudas y relieve",
+    lugar: "Carta aeronáutica seccional VFR (Anchorage, FAA)",
+    autor: "Federal Aviation Administration (FAA)",
+    licencia: "Dominio público",
+    urlOriginal: `${COMMONS}Anchorage_Sectional_Aeronautical_Chart,_FAA,_Cutout_2024.jpg`,
   },
 } satisfies Record<string, Foto>;
 

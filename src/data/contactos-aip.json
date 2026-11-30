@@ -1,0 +1,576 @@
+{
+ "extraido": "2026-11-30",
+ "fuente": "https://ais.anac.gob.ar/aip",
+ "aerodromos": {
+  "SAAC": {
+   "documento": "AIP Argentina, SAAC AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10469037bf",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 11) 44802210, acdia@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acdia@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 44802210"
+   ]
+  },
+  "SAAG": {
+   "documento": "AIP Argentina, SAAG AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08d8a7f36cb",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA). TWR móvil corporativo (+54 9 341) 5192583, www.eana.com.ar",
+   "emails": [],
+   "telefonos": [
+    "(+54 9 341) 5192583"
+   ]
+  },
+  "SAAP": {
+   "documento": "AIP Argentina, SAAP AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e12b515db21",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA). ARO/AIS (+54 343) 4261914 – Int. 67324 / 67325 acpar@eana.com.ar. TWR (+54 343) 4261914 Int. 67312 / 67314, www.eana.com.ar",
+   "emails": [
+    "acpar@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 343) 4261914",
+    "(+54 343) 4261914"
+   ]
+  },
+  "SAAR": {
+   "documento": "AIP Argentina, SAAR AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e105dba2f99",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), Conmutador (+54 341) 4513220, ARO-AIS Ext 1120 / 1134, Fax (+54 341) 4513202, acros@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acros@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 341) 4513220",
+    "(+54 341) 4513202"
+   ]
+  },
+  "SAAV": {
+   "documento": "AIP Argentina, SAAV AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e13318f081b",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 342) 4995065 Int. 67600 acsvo@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acsvo@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 342) 4995065"
+   ]
+  },
+  "SABE": {
+   "documento": "AIP Argentina, SABE AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6a10684a7a5bd",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA) - ARO-AIS (+54 11) 45141513 / 1611, acaer@eana.com.ar, MET (+54 11) 45141617 - (+54 11) 4317 6001/6 - INT. 61142, TWR (+54 11) 45141628, www.eana.com.ar",
+   "emails": [
+    "acaer@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 45141513",
+    "(+54 11) 45141617",
+    "(+54 11) 4317 6001",
+    "(+54 11) 45141628"
+   ]
+  },
+  "SACO": {
+   "documento": "AIP Argentina, SACO AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1078aa7f9d",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A.) / ARO-AIS (+54 351) 4756428, accba@eana.com.ar; MET (+54 351) 4753882; www.eana.com.ar",
+   "emails": [
+    "accba@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 351) 4756428",
+    "(+54 351) 4753882"
+   ]
+  },
+  "SADF": {
+   "documento": "AIP Argentina, SADF AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08b720c75dd",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS y TWR (+54 11) 45800261, MET (+54 11) 45199376, acfdo@eana.com.ar, www.eana.com.ar.",
+   "emails": [
+    "acfdo@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 45800261",
+    "(+54 11) 45199376"
+   ]
+  },
+  "SADJ": {
+   "documento": "AIP Argentina, SADJ AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e16419c624e",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 11) 44800331, Fax (+54 11), 44802330, www.eana.com.ar",
+   "emails": [],
+   "telefonos": [
+    "(+54 11) 44800331"
+   ]
+  },
+  "SADM": {
+   "documento": "AIP Argentina, SADM AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e135e507da0",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 11) 46279402 - móvil (+54 9 11) 41792087, acmor@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acmor@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 46279402",
+    "(+54 9 11) 41792087"
+   ]
+  },
+  "SADP": {
+   "documento": "AIP Argentina, SADP AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e26822c76b6",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA) ARO-AIS (+54 11) 44802413 acpal@eana.com.ar, , MET (+54 11) 43176000 - Int. 21413, www.eana.com.ar",
+   "emails": [
+    "acpal@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 44802413",
+    "(+54 11) 43176000"
+   ]
+  },
+  "SAEZ": {
+   "documento": "AIP Argentina, SAEZ AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10875b7c89",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) / ARO-AIS (+54 11) 44800331, Fax (+54 11) 44802330 aceze@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "aceze@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 44800331",
+    "(+54 11) 44802330"
+   ]
+  },
+  "SAME": {
+   "documento": "AIP Argentina, SAME AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69fc9d7664864",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS y Fax (+54 261) 4487486, MET (+54 261) 4487468, www.eana.com.ar",
+   "emails": [],
+   "telefonos": [
+    "(+54 261) 4487486",
+    "(+54 261) 4487468"
+   ]
+  },
+  "SAMM": {
+   "documento": "AIP Argentina, SAMM AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e168cc06ad1",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA) ARO-AIS (+54 260) 4471265 acmlg@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acmlg@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 260) 4471265"
+   ]
+  },
+  "SAMR": {
+   "documento": "AIP Argentina, SAMR AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08dabde7b81",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 260) 4430703, acsra@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acsra@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 260) 4430703"
+   ]
+  },
+  "SANC": {
+   "documento": "AIP Argentina, SANC AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e256ccb0f13",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A). ARO-AIS (+54 383) 4453686, accat@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "accat@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 383) 4453686"
+   ]
+  },
+  "SANE": {
+   "documento": "AIP Argentina, SANE AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1098092c2d",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A). ARO-AIS (+54 385) 4340710 Interno 36960, acsde@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acsde@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 385) 4340710"
+   ]
+  },
+  "SANL": {
+   "documento": "AIP Argentina, SANL AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e254b904105",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 380) 4439211, aclar@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "aclar@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 380) 4439211"
+   ]
+  },
+  "SANT": {
+   "documento": "AIP Argentina, SANT AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10b1142729",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) ARO-AIS / MET (+54 381) 4260756, Fax (+54 381) 4511036, móvil (+54 9 11) 53174775, RTI 52311, actuc@eana.com.ar; www.eana.com.ar",
+   "emails": [
+    "actuc@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 381) 4260756",
+    "(+54 381) 4511036",
+    "(+54 9 11) 53174775"
+   ]
+  },
+  "SANU": {
+   "documento": "AIP Argentina, SANU AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10b2277811",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), (+54 264) 4250400 Int. 47614 acjua@eana.com.ar, MET (+54 264) 4250399. www.eana.com.ar",
+   "emails": [
+    "acjua@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 264) 4250400",
+    "(+54 264) 4250399"
+   ]
+  },
+  "SAOC": {
+   "documento": "AIP Argentina, SAOC AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10b83ad8fa",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A), ARO-AIS (+54 358) 4970883, acrcu@eana.com.ar; www.eana.com.ar",
+   "emails": [
+    "acrcu@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 358) 4970883"
+   ]
+  },
+  "SAOR": {
+   "documento": "AIP Argentina, SAOR AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10c27bbaf1",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 11) 54910878 acryd@eana.com.ar, MET (+54 2657) 445600 – Int. 4, www.eana.com.ar",
+   "emails": [
+    "acryd@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 54910878"
+   ]
+  },
+  "SAOS": {
+   "documento": "AIP Argentina, SAOS AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e10c3899e4a",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) www.eana.com.ar ARO-AIS móvil (+54 9 351) 2921338, acsrc@eana.com.ar; TWR móvil (+54 9 2656) 442939.",
+   "emails": [
+    "acsrc@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 9 351) 2921338"
+   ]
+  },
+  "SAOU": {
+   "documento": "AIP Argentina, SAOU AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e23dcde0868",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS móvil (+54 9 379) 488177 - Altn. (+54 379) 4458844, accrr@eana.com.ar, MET (+54 379) 4458332 - móvil (+54 9 11) 66706002, www.eana.com.ar.",
+   "emails": [
+    "accrr@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 379) 4458844",
+    "(+54 379) 4458332",
+    "(+54 9 11) 66706002"
+   ]
+  },
+  "SARC": {
+   "documento": "AIP Argentina, SARC AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08bc3be001e",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS móvil (+54 9 379) 488177 / Altn. (+54 379) 4458844, MET (+54 379) 4458332 / móvil (+54 9 11) 66706002, accrr@eana.com.ar, www.eana.com.ar.",
+   "emails": [
+    "accrr@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 379) 4458844",
+    "(+54 379) 4458332",
+    "(+54 9 11) 66706002"
+   ]
+  },
+  "SARE": {
+   "documento": "AIP Argentina, SARE AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e23557ecfd0",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A). ARO/AIS (+54 362) 4436280, (+54 3624) 436291-2-3, Int. 32146, 32151, (+54 11) 0800-7773227, acsis@eana.com.ar, ww.eana.com.ar",
+   "emails": [
+    "acsis@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 362) 4436280",
+    "(+54 3624) 436291-2-3",
+    "(+54 11) 0800-7773227"
+   ]
+  },
+  "SARF": {
+   "documento": "AIP Argentina, SARF AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08c458af0c7",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) ARO-AIS (+54 370) 4454448, (+54 362) 4390098, (+54 11) 65451904 acfsa@eana.com.ar, TWR (+54 11) 29397757",
+   "emails": [
+    "acfsa@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 370) 4454448",
+    "(+54 362) 4390098",
+    "(+54 11) 65451904",
+    "(+54 11) 29397757"
+   ]
+  },
+  "SARI": {
+   "documento": "AIP Argentina, SARI AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e6163c31b23",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), Of. ARO AIS (+54 3757) 420595, (+54 3757) 564632, (+54 3757) 530075, móvil (+54 11) 36701386, acigu@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acigu@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 36701386"
+   ]
+  },
+  "SARL": {
+   "documento": "AIP Argentina, SARL AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1113b81c2b",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA). www.eana.com.ar Conmutador (+54 362) 4436291/2/3, MET int 32932, ARO/AIS int 32933 aclib@eana.com.ar, ANS int 32931, TWR int. 32934",
+   "emails": [
+    "aclib@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 362) 4436291"
+   ]
+  },
+  "SARP": {
+   "documento": "AIP Argentina, SARP AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08bdbe4bba1",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 376) 4451903, MET (+54 376) 4451999, acpos@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acpos@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 376) 4451903",
+    "(+54 376) 4451999"
+   ]
+  },
+  "SASA": {
+   "documento": "AIP Argentina, SASA AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1138586777",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO-AIS (+54 387) 4375113 Int/RTI 52643/52648, acsal@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acsal@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 387) 4375113"
+   ]
+  },
+  "SASJ": {
+   "documento": "AIP Argentina, SASJ AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e113f9e6050",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA) ARO/AIS (+54 388) 4911102 / (+54 388) 4911104 Int. 131 RTI 58212, MET (+54 388) 4911103, TWR (+54 388) 4911029, acjuj@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "acjuj@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 388) 4911102",
+    "(+54 388) 4911104",
+    "(+54 388) 4911103",
+    "(+54 388) 4911029"
+   ]
+  },
+  "SATR": {
+   "documento": "AIP Argentina, SATR AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e11419cd188",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A). TWR (+54 3624) 436291-2-3 Ext 32940; ARO-AIS (+54 3624) 436291-2-3 Ext 32941, acrta@eana.com.ar; MET (+54 3624) 436291-2-3 Ext 32943 www.eana.com.ar",
+   "emails": [
+    "acrta@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 3624) 436291-2-3",
+    "(+54 3624) 436291-2-3",
+    "(+54 3624) 436291-2-3"
+   ]
+  },
+  "SAVC": {
+   "documento": "AIP Argentina, SAVC AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1143c25a85",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A.). ARO/AIS (+54 297) 4549439, 5374714, 4548084 Int. 50356, accrv@eana.com.ar; MET (+54 297) 4548018; www.eana.com.ar",
+   "emails": [
+    "accrv@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 297) 4549439",
+    "(+54 297) 4548018"
+   ]
+  },
+  "SAVE": {
+   "documento": "AIP Argentina, SAVE AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e114f5ef93e",
+   "texto": "Empresa Argentina de navegación aérea (EANA SA) ARO/AIS (+54 294) 5451354, Ext 45304, 45300, acesq@eana.com.ar www.eana.com.ar",
+   "emails": [
+    "acesq@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 294) 5451354"
+   ]
+  },
+  "SAVT": {
+   "documento": "AIP Argentina, SAVT AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e11508bc15d",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA), ARO/AIS (+54 280) 4421009 – Ext. 46309, Corp. Ais-Com (+54 9 11) 31977395, actre@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "actre@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 280) 4421009",
+    "(+54 9 11) 31977395"
+   ]
+  },
+  "SAVV": {
+   "documento": "AIP Argentina, SAVV AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08dd1574e60",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA) www.eana.com.arANS (+54 2920) 424416, ext 46202; ARO/AIS (+54 2920) 424416, ext 46203/204, acvie@eana.com.ar , TWR (+54 2920) 424416, ext 46210, MET (+54 2920) 422005, ext: 46209.",
+   "emails": [
+    "acvie@eana.com.ar"
+   ],
+   "telefonos": []
+  },
+  "SAVY": {
+   "documento": "AIP Argentina, SAVY AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08f3d6bb59b",
+   "texto": "Empresa Argentina de Navegación Aérea ARO-AIS (+54 280) 4475938, acdry@eana.com.ar; MET (+54 9 11) 76306537, www.eana.com.ar",
+   "emails": [
+    "acdry@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 280) 4475938",
+    "(+54 9 11) 76306537"
+   ]
+  },
+  "SAWC": {
+   "documento": "AIP Argentina, SAWC AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e7b256c1c2c",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A), ARO- AIS (+54 2902) 492051, (+54 2902) 493702, Móvil (+54 9 2902) 485640, aceca@eana.com.ar, www.eana.com.ar",
+   "emails": [
+    "aceca@eana.com.ar"
+   ],
+   "telefonos": []
+  },
+  "SAWE": {
+   "documento": "AIP Argentina, SAWE AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-6b08c71c7f28b",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A), ARO-AIS (+54 2964) 492351, ext 44209, acgde@eana.com.ar; TWR (+54 2694) 697831www.eana.com.ar",
+   "emails": [
+    "acgde@eana.com.ar"
+   ],
+   "telefonos": []
+  },
+  "SAWG": {
+   "documento": "AIP Argentina, SAWG AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1165d02be1",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA). TWR - ARO/AIS (+54 2966) 442044 acgal@eana.com.ar; MET (+549 11) 62132707 RTI 43525 www.eana.com.ar",
+   "emails": [
+    "acgal@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+549 11) 62132707"
+   ]
+  },
+  "SAWH": {
+   "documento": "AIP Argentina, SAWH AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e7b2b7ee74b",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A). ARO/AIS (+54 2901) 434390 (+54 11) 44802385 Ext 44306; acusu@eana.com.ar; MET (+54 2901) 423553; TWR (+54 2901) 423346. www.eana.com.ar",
+   "emails": [
+    "acusu@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 44802385"
+   ]
+  },
+  "SAZB": {
+   "documento": "AIP Argentina, SAZB AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e7b314ac7f0",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) ARO/AIS (+54 291) 644014 ext 36428, (+54 291) 4860300, acbca@eana.com.ar; TWR (+54 9 291) 4162082; MET (+54 9 291) 4860350",
+   "emails": [
+    "acbca@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 291) 4860300",
+    "(+54 9 291) 4162082",
+    "(+54 9 291) 4860350"
+   ]
+  },
+  "SAZM": {
+   "documento": "AIP Argentina, SAZM AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1232468b6a",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) www.eana.com.ar ARO AIS (+54 223) 4786444 ext 53530, móvil (+54 9 223) 5015359, acmdp@eana.com.ar; MET (+54 223) 4780106; (+54 223) 4783810.",
+   "emails": [
+    "acmdp@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 223) 4786444",
+    "(+54 9 223) 5015359",
+    "(+54 223) 4780106",
+    "(+54 223) 4783810"
+   ]
+  },
+  "SAZN": {
+   "documento": "AIP Argentina, SAZN AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e1234aab580",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A). www.eana.com.ar. ARO/AIS (+54 11) 44802444 acneu@eana.com.ar",
+   "emails": [
+    "acneu@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 11) 44802444"
+   ]
+  },
+  "SAZR": {
+   "documento": "AIP Argentina, SAZR AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e123c163177",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA) - ARO-AIS (+54 2954) 426664 - (+54 2954) 433814 Ext 57064, acosa@eana.com.ar, MET (+54 9 11) 32430170, www.eana.com.ar",
+   "emails": [
+    "acosa@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 9 11) 32430170"
+   ]
+  },
+  "SAZS": {
+   "documento": "AIP Argentina, SAZS AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e8bacf19c28",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A) www.eana.com.ar; ANS (+54 9 2944) 311147; TWR-ARO/AIS (+54 294) 4405029-4405030 ext 57870, acbar@eana.com.ar; MET (+54 9 11) 62132813.",
+   "emails": [
+    "acbar@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 294) 4405029-4405030",
+    "(+54 9 11) 62132813"
+   ]
+  },
+  "SAZT": {
+   "documento": "AIP Argentina, SAZT AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69e12466c7a15",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA SA)/ www.eana.com.ar.ARO/AIS (+54 249) 4440043- móvil (+54 9 11) 65290132 acdil@eana.com.ar",
+   "emails": [
+    "acdil@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 249) 4440043",
+    "(+54 9 11) 65290132"
+   ]
+  },
+  "SAZY": {
+   "documento": "AIP Argentina, SAZY AD 2.2 ítem 6 (edición 01/26, vigente desde 2026-06-11)",
+   "url": "https://ais.anac.gob.ar/descarga/aip-69fcdbcd57a67",
+   "texto": "Empresa Argentina de Navegación Aérea (EANA S.A.), ATS / ARO/AIS (+54 297) 2428398, Ext 57977, acchp@eana.com.ar , MET (+54 2972) 421696, www.eana.com.ar",
+   "emails": [
+    "acchp@eana.com.ar"
+   ],
+   "telefonos": [
+    "(+54 297) 2428398"
+   ]
+  }
+ },
+ "errores": {
+  "SANR": "No se encontró el prestador ANSP en AD 2.2",
+  "SAWB": "No se encontró el prestador ANSP en AD 2.2"
+ }
+}
