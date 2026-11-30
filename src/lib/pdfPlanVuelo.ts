@@ -530,7 +530,7 @@ export async function generarPdfPlanVuelo(plan: Plan, calculo: Calculo): Promise
   return doc.save();
 }
 
-/** Nombre de archivo al estilo del ejemplo de EANA: LVOFJ-ZZZZ2030-ZZZZ_10_12_25.pdf */
+/** Nombre de archivo al estilo de EANA: LVABC-ZZZZ1400-ZZZZ_30_11_26.pdf */
 export function nombreArchivo(plan: Plan): string {
   const salida = plan.puntos[0];
   const destino = plan.puntos[plan.puntos.length - 1];

@@ -596,7 +596,7 @@ export function PlanificadorVuelo({ aerodromos, errorMadhel }: { aerodromos: Opc
           <Campo etiqueta="Piloto al mando (C/)" ayuda="Apellido y nombre">
             <input value={plan.piloto} onChange={(e) => cambiar({ piloto: e.target.value.toUpperCase() })} className={ENTRADA} />
           </Campo>
-          <Campo etiqueta="Presentado por" ayuda="Nombre y licencia, ej. GARCIA NICOLAS IVA128820">
+          <Campo etiqueta="Presentado por" ayuda="Apellido, nombre y número de licencia">
             <input
               value={plan.presentadoPor}
               onChange={(e) => cambiar({ presentadoPor: e.target.value.toUpperCase() })}
