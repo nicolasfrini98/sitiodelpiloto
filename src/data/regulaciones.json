@@ -1,6 +1,6 @@
 {
-  "ultimaRevision": "2026-11-25",
-  "revisadoHasta": "2026-11-25",
+  "ultimaRevision": "2026-12-02",
+  "revisadoHasta": "2026-12-02",
   "frecuencia": "mensual",
   "fuentesMonitoreadas": [
     {
@@ -35,6 +35,23 @@
     }
   ],
   "cambios": [
+    {
+      "id": "res-anac-909-2026",
+      "fechaPublicacion": "2026-11-26",
+      "tipo": "Resolución",
+      "numero": "909/2026",
+      "organismo": "ANAC",
+      "titulo": "Criterios para exigir Jefe de Aeródromo en aeródromos públicos y enmienda de la Parte 65",
+      "partes": ["RAAC 65 (Subpartes I y N)", "Código Aeronáutico art. 88"],
+      "resumen": "Deja de exigir un Jefe de Aeródromo en todo aeródromo público: la ANAC lo exige según el tráfico, si hay transporte regular, el tipo de aeronaves o el aislamiento del lugar. El explotador puede proponer no tenerlo y la ANAC puede volver a exigirlo de inmediato por seguridad; los aeródromos sin Jefe siguen bajo vigilancia de la ANAC. Rige desde el 26/11/2026.",
+      "aQuienAfecta": ["aerodromos", "explotadores"],
+      "impacto": "medio",
+      "enlace": "https://www.boletinoficial.gob.ar/detalleAviso/primera/350813/20261126",
+      "enlacesExtra": [{ "titulo": "Anexos (Boletín Oficial)", "url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/350813/20261126?anexos=1" }],
+      "estado": "confirmado",
+      "fechasClave": [{ "fecha": "2026-11-26", "descripcion": "Entrada en vigencia de los criterios y de la enmienda de la Parte 65." }],
+      "notas": "No se leyeron los anexos: el procedimiento de evaluación (IF-2026-100158412-APN-DGIYSA#ANAC, que fija los plazos) y el texto de la enmienda de las Subpartes I y N de la Parte 65 (IF-2026-111825505-APN-DNSO#ANAC). El aviso no dice qué pasa con los Jefes de Aeródromo ya designados. Interesa a aeroclubes que explotan aeródromos públicos."
+    },
     {
       "id": "res-anac-533-2026",
       "fechaPublicacion": "2026-07-31",
