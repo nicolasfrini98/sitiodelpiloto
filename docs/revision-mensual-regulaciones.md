@@ -5,7 +5,9 @@ Instrucciones para la corrida mensual que mantiene `/regulaciones`. La ejecuta e
 
 **Reglas que no se negocian**
 
-- No hacer commit ni push: la corrida deja los cambios en el árbol de trabajo para que una persona los revise.
+- Commit local sí, push no: si lint y build pasan, la corrida deja un commit local con el mensaje
+  `Revisión mensual de regulaciones AAAA-MM`; una persona lo revisa y decide el `git push`. Si lint o build fallan,
+  no se hace commit y se reporta el error.
 - Un cambio es `"confirmado"` solo si abriste la fuente oficial (aviso del Boletín Oficial, texto en
   `argentina.gob.ar/normativa` o InfoLEG, o página de la ANAC). Si solo lo viste en prensa, FADA o un buscador, va como
   `"sin-confirmar"` y lo decís en el resumen.
@@ -132,4 +134,5 @@ Efecto en /licencias: <fichas tocadas o "ninguno">
 Efecto en /estudio: <preguntas corregidas / marcadas verificada:false o "ninguno">
 Archivos modificados: <lista>
 lint/build: OK | <error>
+Commit: <hash> (local, sin push) | sin commit porque <motivo>
 ```
