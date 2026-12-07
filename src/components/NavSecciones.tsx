@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 type Seccion = { href: string; titulo: string };
 
@@ -9,6 +10,25 @@ type Seccion = { href: string; titulo: string };
 export function NavSecciones({ secciones }: { secciones: Seccion[] }) {
   const ruta = usePathname();
   const activa = (href: string) => ruta === href || ruta.startsWith(href + "/");
+  const menu = useRef<HTMLDetailsElement>(null);
+  const cerrar = () => menu.current?.removeAttribute("open");
+
+  // El menú del celular se cierra al cambiar de sección, al tocar fuera de él o con Escape.
+  useEffect(() => {
+    menu.current?.removeAttribute("open");
+  }, [ruta]);
+  useEffect(() => {
+    const fuera = (e: PointerEvent) => {
+      if (menu.current?.open && !menu.current.contains(e.target as Node)) cerrar();
+    };
+    const escape = (e: KeyboardEvent) => e.key === "Escape" && cerrar();
+    document.addEventListener("pointerdown", fuera);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
 
   return (
     <>
@@ -28,7 +48,7 @@ export function NavSecciones({ secciones }: { secciones: Seccion[] }) {
           </Link>
         ))}
       </nav>
-      <details className="group relative order-last lg:hidden">
+      <details ref={menu} className="group relative order-last lg:hidden">
         <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded border border-slate-700 text-slate-200 hover:bg-white/5">
           <span className="sr-only">Abrir menú</span>
           <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden>
@@ -40,6 +60,7 @@ export function NavSecciones({ secciones }: { secciones: Seccion[] }) {
             <Link
               key={s.href}
               href={s.href}
+              onClick={cerrar}
               aria-current={activa(s.href) ? "page" : undefined}
               className={`block border-l-2 px-4 py-3 font-display text-lg font-semibold ${
                 activa(s.href)

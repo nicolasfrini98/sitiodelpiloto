@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AutoRefrescar } from "@/components/AutoRefrescar";
+import { BotonActualizar } from "@/components/BotonActualizar";
 import { CategoriaVuelo } from "@/components/CategoriaVuelo";
 import { Hace } from "@/components/Hace";
 import { Frecuencias, Notams } from "@/components/InfoAeronautica";
@@ -33,9 +34,12 @@ export async function generateMetadata({ params }: PageProps<"/metar/[icao]">): 
 export default function Page({ params }: PageProps<"/metar/[icao]">) {
   return (
     <div className="space-y-6">
-      <Link href="/metar" className="text-sm text-sky-400 hover:underline">
-        ← Todos los aeródromos
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/metar" className="text-sm text-sky-400 hover:underline">
+          ← Todos los aeródromos
+        </Link>
+        <BotonActualizar />
+      </div>
       <Suspense fallback={<p className="text-sm text-slate-400">Cargando reporte…</p>}>
         <Ficha params={params} />
       </Suspense>

@@ -1,6 +1,6 @@
 // Acceso a la Data API de aviationweather.gov (NOAA). Es pública y no requiere clave.
 // Docs: https://aviationweather.gov/data/api/
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 const BASE = "https://aviationweather.gov/api/data";
 const HEADERS = { "User-Agent": "sitiodelpiloto/0.1 (+https://github.com/nicolasfrini98/sitiodelpiloto)" };
@@ -39,6 +39,9 @@ export type Taf = {
   name: string;
 };
 
+/** Etiqueta de caché de METAR/TAF: el botón "Actualizar" la vence para traer el último reporte. */
+export const TAG_METAR = "metar";
+
 export type Resultado<T> = { ok: true; datos: T } | { ok: false; error: string };
 
 async function pedir<T>(ruta: string, vacio: T): Promise<Resultado<T>> {
@@ -56,6 +59,7 @@ async function pedir<T>(ruta: string, vacio: T): Promise<Resultado<T>> {
 export async function obtenerMetars(icaos: string[], horas = 3): Promise<Resultado<Metar[]>> {
   "use cache";
   cacheLife("minutes");
+  cacheTag(TAG_METAR);
   const r = await pedir<Metar[]>(`metar?ids=${icaos.join(",")}&format=json&hours=${horas}`, []);
   if (!r.ok) return r;
   const ultimo = new Map<string, Metar>();
@@ -70,6 +74,7 @@ export async function obtenerMetars(icaos: string[], horas = 3): Promise<Resulta
 export async function obtenerHistorialMetar(icao: string, horas = 12): Promise<Resultado<Metar[]>> {
   "use cache";
   cacheLife("minutes");
+  cacheTag(TAG_METAR);
   const r = await pedir<Metar[]>(`metar?ids=${icao}&format=json&hours=${horas}`, []);
   if (!r.ok) return r;
   return { ok: true, datos: [...r.datos].sort((a, b) => b.obsTime - a.obsTime) };
@@ -79,6 +84,7 @@ export async function obtenerHistorialMetar(icao: string, horas = 12): Promise<R
 export async function obtenerTaf(icao: string): Promise<Resultado<Taf | null>> {
   "use cache";
   cacheLife("minutes");
+  cacheTag(TAG_METAR);
   const r = await pedir<Taf[]>(`taf?ids=${icao}&format=json`, []);
   if (!r.ok) return r;
   return { ok: true, datos: r.datos[0] ?? null };

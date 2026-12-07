@@ -31,6 +31,13 @@ Sitio web para pilotos de planeador y de avión en carrera en Argentina. Seccion
 - `npm run frecuencias` — regenera `src/data/frecuencias-aip.json` (AD 2.18 y 2.19 de los PDF del AIP Argentina; necesita Python con `pymupdf`). Correrlo en cada ciclo AIRAC y revisar el diff
 - `npm run contactos` — regenera `src/data/contactos-aip.json` (teléfono y correo ARO-AIS de EANA, AD 2.2 ítem 6 de los mismos PDF del AIP). Correrlo junto con `npm run frecuencias` y revisar el diff
 
+## Despliegue
+
+- Vercel despliega solo cada push a `main`. Variables de entorno opcionales en Vercel: `NEXT_PUBLIC_URL_SITIO` (dominio
+  público, p. ej. `https://sitiodelpiloto.com.ar`; lo usan `sitemap.xml`, `robots.txt` y `metadataBase` en `src/lib/sitio.ts`)
+  y `GOOGLE_SITE_VERIFICATION` (código de la etiqueta HTML de Google Search Console).
+- METAR/TAF llevan la etiqueta de caché `metar`; el botón "Actualizar" (`src/app/metar/acciones.ts`) la vence con `updateTag`.
+
 ## Convenciones
 
 - **Idioma:** toda la interfaz, los nombres de componentes/funciones del dominio y los comentarios en español rioplatense

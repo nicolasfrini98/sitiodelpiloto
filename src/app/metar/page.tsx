@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AutoRefrescar } from "@/components/AutoRefrescar";
+import { BotonActualizar } from "@/components/BotonActualizar";
 import { TablaMetar, type FilaMetar } from "@/components/TablaMetar";
 import { aerodromos } from "@/lib/aerodromos";
 import { obtenerMetars } from "@/lib/aviationweather";
@@ -19,8 +20,9 @@ export default function Page() {
         <p className="max-w-3xl text-slate-300">
           Último reporte de cada aeródromo argentino que publica METAR. Tocá un aeródromo para ver el TAF, el historial de
           las últimas horas y datos útiles como altitud de densidad y base estimada de cúmulos. Se actualiza solo cada 5
-          minutos.
+          minutos; tocá <strong className="text-slate-200">Actualizar</strong> para traer el último reporte ya.
         </p>
+        <BotonActualizar />
         <div className="flex flex-wrap gap-3 text-xs text-slate-400">
           {Object.entries(CATEGORIAS).map(([cat, info]) => (
             <span key={cat} className="flex items-center gap-1.5">
