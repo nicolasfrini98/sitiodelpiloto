@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Planeador visto desde arriba (la misma silueta del logo), inclinado como en un viraje, sobre el azul de la carta nocturna. -->
+  <rect width="64" height="64" rx="14" fill="#0c1a2c"/>
+  <g transform="rotate(35 32 32) translate(32 33) scale(0.92) translate(-32 -30)" fill="#4cc3ff">
+    <path d="M32 10c1.6 0 2.4 2 2.6 6l.3 9.2 27 2.6c1 .1 1.6.6 1.6 1.2s-.6 1-1.6 1.1l-26.9 2-.5 14 6.7 1.2c.7.1 1 .5 1 1s-.4.9-1 .9H22.8c-.6 0-1-.4-1-.9s.3-.9 1-1l6.7-1.2-.5-14-26.9-2C1 30 .5 29.6.5 29s.6-1.1 1.6-1.2l27-2.6.3-9.2c.2-4 1-6 2.6-6Z"/>
+  </g>
+</svg>
